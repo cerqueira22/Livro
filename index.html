@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Você</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style_Version7.css">
+</head>
+<body>
+  <!-- CAPA COM CADEADO E ARVORE -->
+  <div id="book-cover" class="book-cover">
+    <div class="scarlet-bg">
+      <!-- SVG de árvore sem folhas, centralizada e grande -->
+      <svg class="tree-svg" viewBox="0 0 220 220" width="220" height="220">
+        <g stroke="#2a1a0e" stroke-width="7" fill="none">
+          <!-- Tronco -->
+          <path d="M110,200 Q105,110 110,70 Q115,110 110,200" />
+          <!-- Ramos principais -->
+          <path d="M110,120 Q70,90 40,60" />
+          <path d="M110,120 Q150,95 180,70" />
+          <path d="M110,100 Q65,80 20,40" />
+          <path d="M110,90 Q170,65 210,30" />
+          <path d="M110,80 Q100,60 70,30" />
+          <path d="M110,70 Q110,40 110,10" />
+        </g>
+      </svg>
+      <div class="cover-text">
+        <h1>Tudo o Que Vejo em Você</h1>
+        <p>Por <b>Cerqueira</b></p>
+        <p style="margin-top:32px;">Clique no cadeado para abrir</p>
+        <button id="lock-btn" class="lock-btn" aria-label="Abrir livro">
+          <!-- Cadeado SVG -->
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <rect x="16" y="28" width="32" height="24" rx="6" fill="#a38c6d" stroke="#6e5432" stroke-width="3"/>
+            <rect x="24" y="28" width="16" height="14" rx="4" fill="#e2c389" stroke="#b8966f" stroke-width="2"/>
+            <ellipse cx="32" cy="24" rx="10" ry="10" fill="#f7eac7" stroke="#b8966f" stroke-width="3"/>
+            <rect x="28" y="44" width="8" height="7" rx="3" fill="#b8966f"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVRO (inicialmente oculto) -->
+  <div class="book-frame" id="book-frame" style="display:none;">
+    <div class="book-open" id="book-open">
+      <div class="book-page left-page">
+        <div id="left-content" class="page-content"></div>
+      </div>
+      <div class="book-bind"></div>
+      <div class="book-page right-page">
+        <div id="right-content" class="page-content"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prev-btn">← Voltar</button>
+      <span id="page-indicator"></span>
+      <button id="next-btn">Avançar →</button>
+    </div>
+  </div>
+    <script src="script_Version8.js"></script>
+    <audio id="musica" loop>
+  <source src="music/WhatsApp Audio 2025-09-27 at 18.11.05.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+  document.addEventListener("click", () => {
+    const audio = document.getElementById("musica");
+    audio.volume = 0.2;
+    audio.play();
+  }, { once: true });
+</script>
+
+</body>
+</html>
